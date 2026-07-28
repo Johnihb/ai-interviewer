@@ -12,3 +12,5 @@ uploads/*
 .agents
 skills-lock.json
 .kombai
+
+qa-report
