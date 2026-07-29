@@ -58,7 +58,7 @@ export const loginController = async (req, res) => {
       userId: user._id,
       status: "pending",
     })
-      .select("role questions qaStatus qaResult cvStatus cvResult")
+      .select("role questions qaStatus qaResult cvStatus cvResult createdAt")
       .lean();
 
     res.status(200).json(serverResponse(200, 201, { user, session }));
@@ -74,7 +74,7 @@ export const getUser = async (req, res) => {
       userId: user._id,
       status: "pending",
     })
-      .select("role questions qaStatus qaResult cvStatus cvResult")
+      .select("role questions qaStatus qaResult cvStatus cvResult createdAt")
       .lean();
 
     return res.status(200).json(serverResponse(200, 203, {

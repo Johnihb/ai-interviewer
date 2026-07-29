@@ -8,6 +8,8 @@ const initialState = {
   loading : false ,
   feedback : null,
   cvResult : null,
+  role: null,
+  sessionCreatedAt: null,
   sessionLoaded: false,
 };
 
@@ -17,6 +19,8 @@ export const useGeminiStore = create((set) => ({
     questions: session?.questions ?? [],
     feedback: session?.qaStatus === "evaluated" ? session.qaResult : null,
     cvResult: session?.cvStatus === "reviewed" ? session.cvResult : null,
+    role: session?.role ?? null,
+    sessionCreatedAt: session?.createdAt ?? null,
     sessionLoaded: true,
   }),
   reset: () => set(initialState),
@@ -45,6 +49,8 @@ export const useGeminiStore = create((set) => ({
         questions: session.questions,
         feedback: session.qaStatus === "evaluated" ? session.qaResult : null,
         cvResult: session.cvStatus === "reviewed" ? session.cvResult : null,
+        role: session.role,
+        sessionCreatedAt: session.createdAt,
         sessionLoaded: true,
       });
     } catch (error) {
@@ -81,6 +87,8 @@ export const useGeminiStore = create((set) => ({
         feedback: session.qaResult,
         questions: session.questions,
         cvResult: session.cvStatus === "reviewed" ? session.cvResult : null,
+        role: session.role,
+        sessionCreatedAt: session.createdAt,
         sessionLoaded: true,
       });
       toast.success("Answer checked successfully");

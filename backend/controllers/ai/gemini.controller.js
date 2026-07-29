@@ -256,6 +256,7 @@ OUTPUT FORMAT (strict JSON, no markdown, no extra text):
         qaResult: questionSession.qaResult,
         cvStatus: questionSession.cvStatus,
         cvResult: questionSession.cvResult,
+        createdAt: questionSession.createdAt,
       }),
     );
   } catch (error) {
