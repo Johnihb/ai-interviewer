@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, LogIn, LogOut, UserPlus, FileText, Menu, X, FileQuestionMark, TextSearch, Bot } from 'lucide-react';
+import { Home, LogIn, LogOut, UserPlus, FileText, Menu, X, FileQuestionMark, TextSearch, Mic } from 'lucide-react';
 import { Link } from "react-router-dom";
 import { useUserStore } from "../stores/userStore";
 
@@ -80,9 +80,9 @@ export default function Navbar() {
                 text="C.V."
               />
               <NavLink
-                to="/interview"
-                icon={<Bot className="w-4 h-4" />}
-                text="Interview"
+                to="/voice-interview"
+                icon={<Mic className="w-4 h-4" />}
+                text="Voice"
               />
 
               {/* User Profile */}
@@ -192,9 +192,9 @@ export default function Navbar() {
                   onClick={closeMobileMenu}
                 />
                 <MobileNavLink
-                  to="/interview"
-                  icon={<Bot className="w-4 h-4" />}
-                  text="Interview"
+                  to="/voice-interview"
+                  icon={<Mic className="w-4 h-4" />}
+                  text="Voice interview"
                   onClick={closeMobileMenu}
                 />
                 <MobileNavButton

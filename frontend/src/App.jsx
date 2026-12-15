@@ -17,6 +17,7 @@ const HomePage = lazy(() => import("./pages/Homepage"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const CV = lazy(() => import("./pages/CV"));
 const CVResult = lazy(() => import("./pages/CVResult"));
+const VoiceInterview = lazy(() => import("./pages/VoiceInterview"));
 
 
 const CVResultRoute = () => {
@@ -50,7 +51,7 @@ const App = () => {
         <Route path='/signup' element={user ? <Navigate to='/' /> : <Signup />} />
         <Route path='/skillsForm' element={user ? <SkillsForm /> : <Navigate to='/login' />} />
         <Route path='/questions' element={user ? <Questions /> : <Navigate to='/login' />} />
-        <Route path='/interview' element={user ? <Questions /> : <Navigate to='/login' />} />
+        <Route path='/voice-interview' element={user ? <VoiceInterview /> : <Navigate to='/login' />} />
         <Route path='/dashboard' element={user ? <Dashboard /> : <Navigate to='/login' />} />
         <Route path='/cv' element={user ? <CV /> : <Navigate to='/login' />} />
         <Route path='/cv-result' element={user ? <CVResultRoute /> : <Navigate to='/login' />} />

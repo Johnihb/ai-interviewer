@@ -4,6 +4,7 @@ import { CaseSensitive, Image, Briefcase, FileText, Upload, ArrowRight, X as XIc
 import { motion, AnimatePresence } from "motion/react";
 import toast from "react-hot-toast";
 import { useGeminiStore } from "../stores/geminiStore";
+import { saveJobSetup } from "../lib/jobSetup";
 
 export default function SkillsForm() {
   const [mode, setMode] = useState("text");
@@ -230,6 +231,7 @@ const Form = ({ children }) => {
 
     try {
       await getQuestions(data);
+      saveJobSetup({ role: data.role, vacancy: data.description });
       navigate("/questions");
     } catch (error) {
       console.error("Error", error);

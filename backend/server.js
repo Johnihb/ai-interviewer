@@ -8,6 +8,7 @@ import morgan from "morgan";
 // internal imports
 import authRoutes from "./routes/auth.route.js";
 import geminiRoutes from "./routes/gemini.route.js";
+import voiceRoutes from "./routes/voice.route.js";
 import helmet from "helmet";
 
 dotenv.config();
@@ -47,6 +48,7 @@ app.use(cors({
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/gemini", geminiRoutes);
+app.use("/api/v1/voice", voiceRoutes);
 
 
 
