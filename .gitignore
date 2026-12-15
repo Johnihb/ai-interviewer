@@ -14,3 +14,6 @@ skills-lock.json
 .kombai
 
 qa-report
+
+# local agent config / skills
+.claude/
